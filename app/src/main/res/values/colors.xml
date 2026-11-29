@@ -2,4 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Theme & Dashboard Colors -->
+    <color name="bg_main">#F8FAFC</color>
+    <color name="primary">#4F46E5</color>
+    <color name="primary_dark">#3730A3</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#F1F5F9</color>
+
+    <!-- Icon Background Colors -->
+    <color name="icon_home_bg">#3B82F6</color>
+    <color name="icon_library_bg">#8B5CF6</color>
+    <color name="icon_progress_bg">#10B981</color>
+    <color name="icon_ai_bg">#EC4899</color>
+    <color name="icon_profile_bg">#F59E0B</color>
+    <color name="icon_bmi_bg">#06B6D4</color>
+    <color name="logout_bg">#EF4444</color>
 </resources>

@@ -9,9 +9,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.example.heltysteps" />
-                  <option name="mobileSdkAppId" value="1:372223648571:android:87bc6685305ace15cc8d1e" />
-                  <option name="projectId" value="heltysteps" />
-                  <option name="projectNumber" value="372223648571" />
+                  <option name="mobileSdkAppId" value="1:846225155640:android:5599f41ebe50f6b6d6e8cd" />
+                  <option name="projectId" value="heltysteps-1488b" />
+                  <option name="projectNumber" value="846225155640" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

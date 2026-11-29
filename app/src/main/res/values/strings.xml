@@ -1,3 +1,51 @@
 <resources>
     <string name="app_name">Heltysteps</string>
+    <string name="welcome_back">Welcome Back! 👋</string>
+    <string name="choose_option">Choose an option to continue</string>
+
+    <!-- Menu Button Titles -->
+    <string name="btn_home">Home</string>
+    <string name="btn_home_sub">Main Dashboard</string>
+    <string name="btn_library">Library</string>
+    <string name="btn_library_sub">Resources &amp; Articles</string>
+    <string name="btn_progress">Progress</string>
+    <string name="btn_progress_sub">Track Your Goals</string>
+    <string name="btn_ai">AI Assistant</string>
+    <string name="btn_ai_sub">Smart Advice</string>
+    <string name="btn_profile">Profile</string>
+    <string name="btn_profile_sub">User Settings</string>
+    <string name="btn_bmi">Calculator BMI</string>
+    <string name="btn_bmi_sub">Body Mass Index</string>
+    <string name="btn_logout">Logout</string>
+
+    <!-- Accessibility Descriptions -->
+    <string name="desc_home_icon">Home Icon</string>
+    <string name="desc_library_icon">Library Icon</string>
+    <string name="desc_progress_icon">Progress Icon</string>
+    <string name="desc_ai_icon">AI Icon</string>
+    <string name="desc_profile_icon">Profile Icon</string>
+    <string name="desc_bmi_icon">BMI Calculator Icon</string>
+    <string name="desc_back">Back</string>
+
+    <!-- BMI Activity Strings -->
+    <string name="bmi_calculator_title">BMI Calculator</string>
+    <string name="bmi_subtitle">Body Mass Index Assessment</string>
+    <string name="weight_label">Weight (kg)</string>
+    <string name="height_label">Height (cm)</string>
+    <string name="weight_hint">e.g. 70</string>
+    <string name="height_hint">e.g. 175</string>
+    <string name="calculate_bmi">Calculate BMI</string>
+    <string name="reset">Reset</string>
+    <string name="result_title">Your BMI Score</string>
+
+    <!-- Home Activity Strings -->
+    <string name="home_title">Home Dashboard</string>
+    <string name="home_welcome">Welcome to your daily health summary</string>
+    <string name="daily_steps">Daily Steps</string>
+    <string name="calories_burned">Calories</string>
+    <string name="distance_walked">Distance</string>
+    <string name="water_intake">Water Intake</string>
+    <string name="add_water">+ 250ml Water</string>
+    <string name="tip_of_day">Tip of the Day</string>
+    <string name="tip_content">Stay hydrated! Drinking 8 glasses of water daily boosts energy and aids digestion.</string>
 </resources>
