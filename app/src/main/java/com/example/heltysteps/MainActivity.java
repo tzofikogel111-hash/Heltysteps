@@ -31,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
+
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         
