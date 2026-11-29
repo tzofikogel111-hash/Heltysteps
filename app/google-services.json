@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "846225155640",
+    "project_id": "heltysteps-1488b",
+    "storage_bucket": "heltysteps-1488b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:846225155640:android:5599f41ebe50f6b6d6e8cd",
+        "android_client_info": {
+          "package_name": "com.example.heltysteps"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCO35JhStYWNWKjpWpQAiuGbwNFHufEKUk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
