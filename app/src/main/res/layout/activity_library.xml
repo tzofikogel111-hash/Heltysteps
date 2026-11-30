@@ -39,7 +39,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:text="Health &amp; Wellness Library"
+        android:text="ספריית בריאות ותזונה"
         android:textColor="@color/white"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -53,7 +53,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="72dp"
         android:layout_marginTop="2dp"
-        android:text="Discover daily meal plans and exercise guides"
+        android:text="תפריטים יומיים, תזונה ואימונים"
         android:textColor="#E0E7FF"
         android:textSize="13sp"
         app:layout_constraintStart_toStartOf="parent"
@@ -76,7 +76,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- 1. Daily Nutrition & Meal Plans ("What to eat every day") -->
+            <!-- 1. Daily Nutrition & Meal Plans ("מה לאכול בכל יום") -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardNutrition"
                 android:layout_width="match_parent"
@@ -116,16 +116,16 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Daily Nutrition &amp; Meal Plans"
+                            android:text="מה לאכול בכל יום (תפריט ותזונה)"
                             android:textColor="@color/text_primary"
-                            android:textSize="17sp"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="What to eat every day: Breakfast, Lunch, Dinner &amp; Healthy Snacks"
+                            android:text="אפשרויות מגוונות לארוחת בוקר, צהריים, ערב ונשנושים"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
 
@@ -134,7 +134,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="→"
+                        android:text="←"
                         android:textColor="@color/primary"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -182,16 +182,16 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Workout &amp; Exercise Routines"
+                            android:text="מדריך אימונים וכושר"
                             android:textColor="@color/text_primary"
-                            android:textSize="17sp"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="10 exercises for Strength, Cardio, Core, and Flexibility"
+                            android:text="10 תרגילי כושר לחיזוק שרירים, אירובי וגמישות"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
 
@@ -200,7 +200,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="→"
+                        android:text="←"
                         android:textColor="@color/primary"
                         android:textSize="20sp"
                         android:textStyle="bold" />

@@ -10,7 +10,6 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -23,6 +22,7 @@ public class HomeActivity extends AppCompatActivity {
     private TextView tvWaterAmount;
     private Button btnAddWater;
     private View cardExercisesShortcut;
+    private View cardSupermarketGps;
 
     private int currentWaterMl = 1250;
     private final int targetWaterMl = 2000;
@@ -44,6 +44,7 @@ public class HomeActivity extends AppCompatActivity {
         tvWaterAmount = findViewById(R.id.tvWaterAmount);
         btnAddWater = findViewById(R.id.btnAddWater);
         cardExercisesShortcut = findViewById(R.id.cardExercisesShortcut);
+        cardSupermarketGps = findViewById(R.id.cardSupermarketGps);
 
         // 2. Set back button click listener
         btnBack.setOnClickListener(new View.OnClickListener() {
@@ -67,6 +68,17 @@ public class HomeActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     Intent intent = new Intent(HomeActivity.this, ExercisesActivity.class);
+                    startActivity(intent);
+                }
+            });
+        }
+
+        // 5. Open GPS Supermarkets & Diet Ingredients screen
+        if (cardSupermarketGps != null) {
+            cardSupermarketGps.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(HomeActivity.this, SupermarketActivity.class);
                     startActivity(intent);
                 }
             });

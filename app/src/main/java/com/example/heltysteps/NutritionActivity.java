@@ -72,42 +72,42 @@ public class NutritionActivity extends AppCompatActivity {
         btnFilterAll.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                filterMeals("All");
+                filterMeals("הכל");
             }
         });
 
         btnFilterBreakfast.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                filterMeals("Breakfast");
+                filterMeals("ארוחת בוקר");
             }
         });
 
         btnFilterLunch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                filterMeals("Lunch");
+                filterMeals("ארוחת צהריים");
             }
         });
 
         btnFilterDinner.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                filterMeals("Dinner");
+                filterMeals("ארוחת ערב");
             }
         });
 
         btnFilterSnacks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                filterMeals("Snack");
+                filterMeals("נשנוש בריא");
             }
         });
     }
 
     private void filterMeals(String category) {
         filteredList.clear();
-        if ("All".equalsIgnoreCase(category)) {
+        if ("הכל".equalsIgnoreCase(category) || "All".equalsIgnoreCase(category)) {
             filteredList.addAll(allMealsList);
         } else {
             for (MealPlan meal : allMealsList) {

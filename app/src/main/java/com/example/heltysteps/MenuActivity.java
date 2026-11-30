@@ -79,14 +79,16 @@ public class MenuActivity extends AppCompatActivity {
         btnAi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MenuActivity.this, "AI clicked", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MenuActivity.this, AiActivity.class);
+                startActivity(intent);
             }
         });
 
         btnProfile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MenuActivity.this, "Profile clicked", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MenuActivity.this, ProfileActivity.class);
+                startActivity(intent);
             }
         });
 

@@ -41,13 +41,14 @@ public class MealAdapter extends RecyclerView.Adapter<MealAdapter.MealViewHolder
         holder.tvMealDescription.setText(meal.getDescription());
 
         // Set meal type icon and background
-        if ("Breakfast".equalsIgnoreCase(meal.getMealType())) {
+        String type = meal.getMealType();
+        if ("ארוחת בוקר".equalsIgnoreCase(type) || "Breakfast".equalsIgnoreCase(type)) {
             holder.ivMealIcon.setImageResource(R.drawable.ic_breakfast);
             holder.ivMealIcon.setBackgroundResource(R.drawable.bg_icon_profile); // Amber/Yellow
-        } else if ("Lunch".equalsIgnoreCase(meal.getMealType())) {
+        } else if ("ארוחת צהריים".equalsIgnoreCase(type) || "Lunch".equalsIgnoreCase(type)) {
             holder.ivMealIcon.setImageResource(R.drawable.ic_lunch);
             holder.ivMealIcon.setBackgroundResource(R.drawable.bg_icon_home); // Blue
-        } else if ("Dinner".equalsIgnoreCase(meal.getMealType())) {
+        } else if ("ארוחת ערב".equalsIgnoreCase(type) || "Dinner".equalsIgnoreCase(type)) {
             holder.ivMealIcon.setImageResource(R.drawable.ic_dinner);
             holder.ivMealIcon.setBackgroundResource(R.drawable.bg_icon_library); // Purple
         } else {
@@ -79,9 +80,9 @@ public class MealAdapter extends RecyclerView.Adapter<MealAdapter.MealViewHolder
                 notifyItemChanged(holder.getAdapterPosition());
 
                 if (newSavedStatus) {
-                    Toast.makeText(context, "Saved " + meal.getTitle() + " to your meal plan! 🥗", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, "ארוחה נשמרה בהצלחה: " + meal.getTitle() + " 🥗", Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(context, "Removed " + meal.getTitle(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, "הוסרה מתוכנית הארוחות: " + meal.getTitle(), Toast.LENGTH_SHORT).show();
                 }
             }
         });

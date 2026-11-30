@@ -4,15 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Model class representing Daily Meal Plan and Nutrition Options.
+ * Model class representing Daily Meal Plan and Nutrition Options in Hebrew.
  */
 public class MealPlan {
 
     private String title;
-    private String mealType; // Breakfast, Lunch, Dinner, Snack
-    private String dayCategory; // Monday, Tuesday, or Daily Plan
+    private String mealType; // ארוחת בוקר, ארוחת צהריים, ארוחת ערב, נשנוש בריא
+    private String dayCategory; // תפריט יומי
     private String calories;
-    private String macros; // e.g., 20g Protein • 45g Carbs • 8g Fat
+    private String macros; // למשל: 12 גרם חלבון • 60 גרם פחמימות • 5 גרם שומן
     private String description;
     private boolean isSaved;
 
@@ -86,31 +86,31 @@ public class MealPlan {
     }
 
     /**
-     * Returns a rich list of daily meal options for all meal times.
+     * Returns a rich list of daily meal options in Hebrew.
      */
     public static List<MealPlan> getSampleMealPlans() {
         List<MealPlan> list = new ArrayList<>();
 
-        // Breakfast Options
-        list.add(new MealPlan("Oatmeal with Berries & Honey", "Breakfast", "Everyday", "350 kcal", "12g Protein • 60g Carbs • 5g Fat", "Rolled oats cooked in almond milk, topped with blueberries, chia seeds, and a drizzle of honey."));
-        list.add(new MealPlan("Avocado & Egg Whole Wheat Toast", "Breakfast", "Everyday", "380 kcal", "16g Protein • 30g Carbs • 20g Fat", "Whole grain toasted bread topped with ripe mashed avocado, poached egg, and red pepper flakes."));
-        list.add(new MealPlan("High-Protein Greek Yogurt Bowl", "Breakfast", "Everyday", "280 kcal", "22g Protein • 25g Carbs • 4g Fat", "Plain Greek yogurt layered with fresh strawberries, sliced almonds, and flaxseeds."));
-        list.add(new MealPlan("Spinach & Feta Egg Scramble", "Breakfast", "Everyday", "320 kcal", "20g Protein • 6g Carbs • 22g Fat", "3 eggs scrambled with fresh baby spinach, cherry tomatoes, and crumbled feta cheese."));
+        // ארוחות בוקר (Breakfast Options)
+        list.add(new MealPlan("דייסת שיבולת שועל עם פירות יער ודבש", "ארוחת בוקר", "תפריט יומי", "350 קלוריות", "12g חלבון • 60g פחמימות • 5g שומן", "שיבולת שועל מבושלת בחלב שקדים, מעוטרת באוכמניות, זרעי צ'יה וטפטוף דבש טבעי."));
+        list.add(new MealPlan("טוסט אבוקדו וביצה על לחם מלא", "ארוחת בוקר", "תפריט יומי", "380 קלוריות", "16g חלבון • 30g פחמימות • 20g שומן", "לחם דגנים מלא קלוי עם אבוקדו מרוסק, ביצה עלומה ותבלינים."));
+        list.add(new MealPlan("קערת יוגורט יווני עשירה בחלבון", "ארוחת בוקר", "תפריט יומי", "280 קלוריות", "22g חלבון • 25g פחמימות • 4g שומן", "יוגורט יווני טבעי בשילוב תותים טריים, שבבי שקדים וזרעי פשתן."));
+        list.add(new MealPlan("חביתת תרד וגבינת פטה", "ארוחת בוקר", "תפריט יומי", "320 קלוריות", "20g חלבון • 6g פחמימות • 22g שומן", "3 ביצים מוקפצות עם תרד טרי, עגבניות שרי וגבינת פטה מפוררת."));
 
-        // Lunch Options
-        list.add(new MealPlan("Grilled Chicken Caesar Salad", "Lunch", "Everyday", "420 kcal", "38g Protein • 14g Carbs • 22g Fat", "Crisp romaine lettuce, grilled chicken breast, parmesan cheese, and olive oil dressing."));
-        list.add(new MealPlan("Quinoa & Black Bean Power Bowl", "Lunch", "Everyday", "450 kcal", "18g Protein • 68g Carbs • 12g Fat", "Fluffy quinoa, black beans, sweet corn, diced avocado, and lime-cilantro vinaigrette."));
-        list.add(new MealPlan("Turkey & Veggie Hummus Wrap", "Lunch", "Everyday", "390 kcal", "32g Protein • 40g Carbs • 10g Fat", "Sliced lean turkey, cucumber, bell pepper, and garlic hummus wrapped in a whole wheat tortilla."));
-        list.add(new MealPlan("Pan-Seared Salmon & Sweet Potato", "Lunch", "Everyday", "490 kcal", "36g Protein • 38g Carbs • 20g Fat", "Omega-3 rich salmon fillet with roasted sweet potato wedges and steamed broccoli."));
+        // ארוחות צהריים (Lunch Options)
+        list.add(new MealPlan("סלט חזה עוף בגריל", "ארוחת צהריים", "תפריט יומי", "420 קלוריות", "38g חלבון • 14g פחמימות • 22g שומן", "חסה פריכה, חזה עוף צלוי בגריל, גבינת פרמזן ורוטב שמן זית ולימון."));
+        list.add(new MealPlan("קערת קינואה ושעועית שחורה", "ארוחת צהריים", "תפריט יומי", "450 קלוריות", "18g חלבון • 68g פחמימות • 12g שומן", "קינואה אוורירית, שעועית שחורה, תירס מתוק, אבוקדו ורוטב כוסברה וליים."));
+        list.add(new MealPlan("טורטיה הודו וירקות עם חומוס", "ארוחת צהריים", "תפריט יומי", "390 קלוריות", "32g חלבון • 40g פחמימות • 10g שומן", "פרוסות חזה הודו דל שומן, מלפפון, פלפל וחומוס עטופים בטורטיה מקמח מלא."));
+        list.add(new MealPlan("פילה סלמון צרוב עם בטטה אפויה", "ארוחת צהריים", "תפריט יומי", "490 קלוריות", "36g חלבון • 38g פחמימות • 20g שומן", "פילה סלמון עשיר באומגה 3 עם פלחי בטטה אפויים וברוקולי במאודים."));
 
-        // Dinner Options
-        list.add(new MealPlan("Lemon Herb Baked Chicken", "Dinner", "Everyday", "430 kcal", "42g Protein • 12g Carbs • 16g Fat", "Juicy baked chicken breast seasoned with rosemary, garlic, lemon juice, and roasted asparagus."));
-        list.add(new MealPlan("Lean Beef & Broccoli Stir-Fry", "Dinner", "Everyday", "470 kcal", "35g Protein • 28g Carbs • 18g Fat", "Tender sirloin steak strips stir-fried with broccoli, ginger, soy sauce, served with brown rice."));
-        list.add(new MealPlan("Vegetarian Lentil Dahl & Rice", "Dinner", "Everyday", "410 kcal", "19g Protein • 65g Carbs • 8g Fat", "Nutritious red lentil curry simmered in coconut milk, served with steamed basmati rice."));
+        // ארוחות ערב (Dinner Options)
+        list.add(new MealPlan("חזה עוף אפוי בלימון ועשבי תיבול", "ארוחת ערב", "תפריט יומי", "430 קלוריות", "42g חלבון • 12g פחמימות • 16g שומן", "חזה עוף עסיסי אפוי עם רוזמרין, שום, מיץ לימון ואספרגוס צלוי."));
+        list.add(new MealPlan("מוקפץ בקר וברוקולי דל שומן", "ארוחת ערב", "תפריט יומי", "470 קלוריות", "35g חלבון • 28g פחמימות • 18g שומן", "נתחי בקר רזים מוקפצים עם פרחי ברוקולי, ג'ינג'ר וסויה, מוגש עם אורז מלא."));
+        list.add(new MealPlan("תבשיל עדשים אדומות ואורז בסמטי", "ארוחת ערב", "תפריט יומי", "410 קלוריות", "19g חלבון • 65g פחמימות • 8g שומן", "תבשיל עדשים אדומות מזין בחלב קוקוס ותבלינים, מוגש עם אורז בסמטי."));
 
-        // Snack Options
-        list.add(new MealPlan("Apple Slices with Peanut Butter", "Snack", "Everyday", "200 kcal", "5g Protein • 25g Carbs • 10g Fat", "Crisp red apple slices paired with 2 tablespoons of natural creamy peanut butter."));
-        list.add(new MealPlan("Protein Berry Blast Smoothie", "Snack", "Everyday", "240 kcal", "25g Protein • 22g Carbs • 3g Fat", "Whey protein blended with almond milk, frozen blueberries, strawberries, and spinach."));
+        // נשנושים בריאים (Snack Options)
+        list.add(new MealPlan("פרוסות תפוח עץ עם חמאת בוטנים", "נשנוש בריא", "תפריט יומי", "200 קלוריות", "5g חלבון • 25g פחמימות • 10g שומן", "פלחי תפוח עץ פריך בליווי 2 כפות חמאת בוטנים טבעית."));
+        list.add(new MealPlan("שייק חלבון ופירות יער", "נשנוש בריא", "תפריט יומי", "240 קלוריות", "25g חלבון • 22g פחמימות • 3g שומן", "אבקת חלבון איכותית מוכנה עם חלב שקדים, אוכמניות, תותים קפואים ותרד."));
 
         return list;
     }
