@@ -14,6 +14,7 @@ public class Supermarket {
     private double latitude;
     private double longitude;
 
+
     public Supermarket() {
     }
 
