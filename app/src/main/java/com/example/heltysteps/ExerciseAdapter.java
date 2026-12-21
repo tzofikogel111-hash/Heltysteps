@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -46,6 +47,13 @@ public class ExerciseAdapter extends RecyclerView.Adapter<ExerciseAdapter.Exerci
             holder.ivCheck.setColorFilter(Color.parseColor("#CBD5E1")); // Light Grey
         }
 
+        // Handle checkbox selection state
+        holder.cbSelect.setOnCheckedChangeListener(null);
+        holder.cbSelect.setChecked(exercise.isSelected());
+        holder.cbSelect.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            exercise.setSelected(isChecked);
+        });
+
         // Click whole item to show details
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -82,6 +90,7 @@ public class ExerciseAdapter extends RecyclerView.Adapter<ExerciseAdapter.Exerci
         TextView tvExerciseDetails;
         ImageView ivExerciseIcon;
         ImageView ivCheck;
+        CheckBox cbSelect;
 
         public ExerciseViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -90,6 +99,7 @@ public class ExerciseAdapter extends RecyclerView.Adapter<ExerciseAdapter.Exerci
             tvExerciseDetails = itemView.findViewById(R.id.tvExerciseDetails);
             ivExerciseIcon = itemView.findViewById(R.id.ivExerciseIcon);
             ivCheck = itemView.findViewById(R.id.ivCheck);
+            cbSelect = itemView.findViewById(R.id.cbSelect);
         }
     }
 }

@@ -1,8 +1,5 @@
 package com.example.heltysteps;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * Simple Model class representing a Workout / Exercise item.
  */
@@ -15,6 +12,7 @@ public class Exercise {
     private String difficulty;
     private String description;
     private boolean isCompleted;
+    private boolean isSelected;
 
     public Exercise() {
     }
@@ -27,6 +25,7 @@ public class Exercise {
         this.difficulty = difficulty;
         this.description = description;
         this.isCompleted = false;
+        this.isSelected = false;
     }
 
     public String getName() {
@@ -85,5 +84,11 @@ public class Exercise {
         isCompleted = completed;
     }
 
+    public boolean isSelected() {
+        return isSelected;
+    }
 
+    public void setSelected(boolean selected) {
+        isSelected = selected;
+    }
 }
