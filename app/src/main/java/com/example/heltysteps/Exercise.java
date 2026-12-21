@@ -85,21 +85,5 @@ public class Exercise {
         isCompleted = completed;
     }
 
-    /**
-     * Helper method to get a predefined list of exercises.
-     */
-    public static List<Exercise> getSampleExercises() {
-        List<Exercise> list = new ArrayList<>();
-        list.add(new Exercise("Push-ups", "Strength", "3 sets x 15 reps", "50 kcal", "Beginner", "Classic upper body exercise targeting chest, shoulders, and triceps."));
-        list.add(new Exercise("Bodyweight Squats", "Strength", "3 sets x 20 reps", "70 kcal", "Beginner", "Build lower body strength targeting quadriceps, hamstrings, and glutes."));
-        list.add(new Exercise("Plank Hold", "Core", "3 sets x 60 secs", "40 kcal", "Beginner", "Isometric core exercise to strengthen abdominal muscles and stability."));
-        list.add(new Exercise("Jumping Jacks", "Cardio", "3 sets x 2 mins", "100 kcal", "Beginner", "Full body aerobic cardiovascular warmup exercise."));
-        list.add(new Exercise("Outdoor Running", "Cardio", "30 mins", "300 kcal", "Intermediate", "High calorie burning aerobic exercise for cardiovascular health."));
-        list.add(new Exercise("Walking Lunges", "Strength", "3 sets x 12 reps", "60 kcal", "Beginner", "Improves leg strength, balance, and hip mobility."));
-        list.add(new Exercise("Morning Yoga Stretch", "Flexibility", "15 mins", "80 kcal", "Beginner", "Relaxing full body stretch routine for flexibility and mindfulness."));
-        list.add(new Exercise("Mountain Climbers", "Cardio & Core", "3 sets x 45 secs", "90 kcal", "Intermediate", "Dynamic full-body workout targeting core, arms, and heart rate."));
-        list.add(new Exercise("Bicycle Crunches", "Core", "3 sets x 20 reps", "45 kcal", "Intermediate", "Targets obliques and abdominal muscles for core definition."));
-        list.add(new Exercise("Dumbbell Bicep Curls", "Arms", "3 sets x 12 reps", "50 kcal", "Beginner", "Isolation exercise for bicep strength and arm definition."));
-        return list;
-    }
+
 }
