@@ -48,4 +48,9 @@
     <string name="add_water">+ 250ml Water</string>
     <string name="tip_of_day">Tip of the Day</string>
     <string name="tip_content">Stay hydrated! Drinking 8 glasses of water daily boosts energy and aids digestion.</string>
+
+    <!-- Progress Activity Strings -->
+    <string name="weight_chart_title">Weight Progress Chart</string>
+    <string name="weight_history_title">Weight History</string>
+    <string name="no_weight_history">No weight records yet. Update your profile weight to start tracking!</string>
 </resources>

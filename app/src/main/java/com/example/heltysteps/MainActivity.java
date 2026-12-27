@@ -2,6 +2,7 @@ package com.example.heltysteps;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -31,14 +32,16 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), new androidx.core.view.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsetsCompat onApplyWindowInsets(View v, WindowInsetsCompat insets) {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            }
         });
 
         TabLayout tabLayout = findViewById(R.id.tabLayout);
@@ -47,11 +50,14 @@ public class MainActivity extends AppCompatActivity {
         AuthPagerAdapter authPagerAdapter = new AuthPagerAdapter(this);
         viewPager.setAdapter(authPagerAdapter);
 
-        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
-            if (position == 0) {
-                tab.setText("Login");
-            } else {
-                tab.setText("Register");
+        new TabLayoutMediator(tabLayout, viewPager, new TabLayoutMediator.TabConfigurationStrategy() {
+            @Override
+            public void onConfigureTab(TabLayout.Tab tab, int position) {
+                if (position == 0) {
+                    tab.setText("Login");
+                } else {
+                    tab.setText("Register");
+                }
             }
         }).attach();
     }

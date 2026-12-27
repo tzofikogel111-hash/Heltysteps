@@ -46,7 +46,12 @@ public class RegisterFragment extends Fragment {
         btnRegister = view.findViewById(R.id.btnRegister);
         progressBar = view.findViewById(R.id.progressBarRegister);
 
-        btnRegister.setOnClickListener(v -> registerUser());
+        btnRegister.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                registerUser();
+            }
+        });
     }
 
     private void registerUser() {
@@ -82,21 +87,24 @@ public class RegisterFragment extends Fragment {
         btnRegister.setEnabled(false);
 
         mAuth.createUserWithEmailAndPassword(email, password)
-                .addOnCompleteListener(requireActivity(), task -> {
-                    if (!isAdded()) return;
-                    progressBar.setVisibility(View.GONE);
-                    btnRegister.setEnabled(true);
+                .addOnCompleteListener(requireActivity(), new com.google.android.gms.tasks.OnCompleteListener<com.google.firebase.auth.AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull com.google.android.gms.tasks.Task<com.google.firebase.auth.AuthResult> task) {
+                        if (!isAdded()) return;
+                        progressBar.setVisibility(View.GONE);
+                        btnRegister.setEnabled(true);
 
-                    if (task.isSuccessful()) {
-                        Toast.makeText(getContext(), "Registration Successful", Toast.LENGTH_SHORT).show();
-                        Intent intent = new Intent(getActivity(), MenuActivity.class);
-                        startActivity(intent);
-                        if (getActivity() != null) {
-                            getActivity().finish();
+                        if (task.isSuccessful()) {
+                            Toast.makeText(getContext(), "Registration Successful", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(getActivity(), MenuActivity.class);
+                            startActivity(intent);
+                            if (getActivity() != null) {
+                                getActivity().finish();
+                            }
+                        } else {
+                            String errorMsg = task.getException() != null ? task.getException().getMessage() : "Registration failed";
+                            Toast.makeText(getContext(), "Error: " + errorMsg, Toast.LENGTH_LONG).show();
                         }
-                    } else {
-                        String errorMsg = task.getException() != null ? task.getException().getMessage() : "Registration failed";
-                        Toast.makeText(getContext(), "Error: " + errorMsg, Toast.LENGTH_LONG).show();
                     }
                 });
     }

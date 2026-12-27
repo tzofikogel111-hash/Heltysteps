@@ -45,7 +45,12 @@ public class LoginFragment extends Fragment {
         btnLogin = view.findViewById(R.id.btnLogin);
         progressBar = view.findViewById(R.id.progressBarLogin);
 
-        btnLogin.setOnClickListener(v -> loginUser());
+        btnLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                loginUser();
+            }
+        });
     }
 
     private void loginUser() {
@@ -68,21 +73,24 @@ public class LoginFragment extends Fragment {
         btnLogin.setEnabled(false);
 
         mAuth.signInWithEmailAndPassword(email, password)
-                .addOnCompleteListener(requireActivity(), task -> {
-                    if (!isAdded()) return;
-                    progressBar.setVisibility(View.GONE);
-                    btnLogin.setEnabled(true);
+                .addOnCompleteListener(requireActivity(), new com.google.android.gms.tasks.OnCompleteListener<com.google.firebase.auth.AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull com.google.android.gms.tasks.Task<com.google.firebase.auth.AuthResult> task) {
+                        if (!isAdded()) return;
+                        progressBar.setVisibility(View.GONE);
+                        btnLogin.setEnabled(true);
 
-                    if (task.isSuccessful()) {
-                        Toast.makeText(getContext(), "Login Successful", Toast.LENGTH_SHORT).show();
-                        Intent intent = new Intent(getActivity(), MenuActivity.class);
-                        startActivity(intent);
-                        if (getActivity() != null) {
-                            getActivity().finish();
+                        if (task.isSuccessful()) {
+                            Toast.makeText(getContext(), "Login Successful", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(getActivity(), MenuActivity.class);
+                            startActivity(intent);
+                            if (getActivity() != null) {
+                                getActivity().finish();
+                            }
+                        } else {
+                            String errorMsg = task.getException() != null ? task.getException().getMessage() : "Authentication failed";
+                            Toast.makeText(getContext(), "Error: " + errorMsg, Toast.LENGTH_LONG).show();
                         }
-                    } else {
-                        String errorMsg = task.getException() != null ? task.getException().getMessage() : "Authentication failed";
-                        Toast.makeText(getContext(), "Error: " + errorMsg, Toast.LENGTH_LONG).show();
                     }
                 });
     }

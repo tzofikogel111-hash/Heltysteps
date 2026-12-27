@@ -15,6 +15,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -23,6 +24,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 public class ProfileActivity extends AppCompatActivity {
@@ -31,6 +34,7 @@ public class ProfileActivity extends AppCompatActivity {
     private static final String KEY_WEIGHT = "user_weight";
     private static final String KEY_HEIGHT = "user_height";
     private static final String KEY_PURPOSE = "user_purpose";
+    private static final String KEY_WEIGHT_HISTORY = "weight_history";
 
     private FirebaseAuth mAuth;
     private SharedPreferences sharedPreferences;
@@ -57,10 +61,14 @@ public class ProfileActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_profile);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), new androidx.core.view.OnApplyWindowInsetsListener() {
+            @NonNull
+            @Override
+            public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            }
         });
 
         mAuth = FirebaseAuth.getInstance();
@@ -130,6 +138,13 @@ public class ProfileActivity extends AppCompatActivity {
         float savedHeight = sharedPreferences.getFloat(KEY_HEIGHT, 175.0f);
         String savedPurpose = sharedPreferences.getString(KEY_PURPOSE, "WeightLoss");
 
+        String history = sharedPreferences.getString(KEY_WEIGHT_HISTORY, "");
+        if (TextUtils.isEmpty(history)) {
+            String initialTimestamp = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
+            String initialEntry = initialTimestamp + ":" + savedWeight;
+            sharedPreferences.edit().putString(KEY_WEIGHT_HISTORY, initialEntry).apply();
+        }
+
         etWeight.setText(String.format(Locale.getDefault(), "%.1f", savedWeight));
         etHeight.setText(String.format(Locale.getDefault(), "%.1f", savedHeight));
 
@@ -193,6 +208,18 @@ public class ProfileActivity extends AppCompatActivity {
             editor.putFloat(KEY_WEIGHT, weight);
             editor.putFloat(KEY_HEIGHT, height);
             editor.putString(KEY_PURPOSE, selectedPurpose);
+
+            // Append weight entry with timestamp to weight_history
+            String timestamp = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(new Date());
+            String entry = timestamp + ":" + weight;
+            String history = sharedPreferences.getString(KEY_WEIGHT_HISTORY, "");
+            if (TextUtils.isEmpty(history)) {
+                history = entry;
+            } else {
+                history = history + "\n" + entry;
+            }
+            editor.putString(KEY_WEIGHT_HISTORY, history);
+
             editor.apply();
 
             updateHealthSummary(weight, height, selectedPurpose);

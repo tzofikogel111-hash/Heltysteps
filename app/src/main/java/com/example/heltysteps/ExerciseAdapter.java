@@ -50,8 +50,11 @@ public class ExerciseAdapter extends RecyclerView.Adapter<ExerciseAdapter.Exerci
         // Handle checkbox selection state
         holder.cbSelect.setOnCheckedChangeListener(null);
         holder.cbSelect.setChecked(exercise.isSelected());
-        holder.cbSelect.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            exercise.setSelected(isChecked);
+        holder.cbSelect.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(@NonNull android.widget.CompoundButton buttonView, boolean isChecked) {
+                exercise.setSelected(isChecked);
+            }
         });
 
         // Click whole item to show details
